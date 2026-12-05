@@ -23,6 +23,8 @@ This repository contains build configuration only. There is no standalone applic
 
 ## Using the sheets
 
+For development guidance, see [AGENTS.md](AGENTS.md), [BUILD.md](BUILD.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [ARCHITECTURE.md](ARCHITECTURE.md). These describe consumer integration, property inheritance, historical compatibility and validation requirements.
+
 Import the required files through Visual Studio's C++ Property Manager or the project's `PropertySheets` import group. For example, with `props` checked out beside the consuming project directory:
 
 ```xml

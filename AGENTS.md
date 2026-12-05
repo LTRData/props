@@ -1,0 +1,12 @@
+# Shared Visual C++ property sheet instructions
+
+Read [README.md](README.md), [ARCHITECTURE.md](ARCHITECTURE.md), [BUILD.md](BUILD.md) and [CONTRIBUTING.md](CONTRIBUTING.md). This repository provides shared MSBuild configuration for native Windows consumers, including historical compiler, CRT and operating-system compatibility configurations. It contains no standalone build target.
+
+- Establish which projects import the affected sheet, their configuration/platform conditions, import order, toolset, SDK/WDK and intended runtime before editing. A property change may affect several independent repositories.
+- Preserve effective paths, property and item-metadata inheritance, conditions, compiler/linker options, architecture selection and post-build command ordering unless the change is intentional and justified. Inspect the evaluated consumer project, not just the individual XML file.
+- Keep shared build configuration separate from application-specific settings. Coordinate changes with affected consumers and with [include](https://github.com/LTRData/include) or [libsrc](https://github.com/LTRData/libsrc) when needed. Do not add application sources, compiled libraries or external toolchains here.
+- Historical WDK 7, CRT, pure managed C++ and instruction-set configurations serve specific compatibility requirements. Do not mass-modernize paths, replace legacy libraries, remove configurations or apply their settings to modern builds without explicit direction.
+- Some historical sheets disable security checks, manifests or exception handling, or modify PE/CLR metadata after linking. Treat those settings as deliberate compatibility exceptions, not recommended defaults. Do not weaken modern configurations or silently broaden these exceptions. Explain security and compatibility implications of any change.
+- Preserve warning policies, including the existing WinStructured warning level and warnings-as-errors setting. Fix the underlying issue rather than suppress warnings for an unrelated consumer. Follow existing XML formatting, encoding and line-ending conventions.
+- Verify affected consumer configurations, including evaluation, compilation/linking and relevant post-build/runtime behavior. Report actual commands, revisions, warnings and untested environments. XML validity or a successful modern build does not verify a legacy configuration.
+- Preserve the MIT license. Do not change signing, release or publishing policy, request private credentials, or merge PRs without maintainer authorization.
